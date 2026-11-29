@@ -5,20 +5,20 @@ const initialState = {
 }
 
 const authSlice = createSlice({
-    name:'auth',
-    initialState,
-    reducers:{
-        setCredientials:(state,action) => {
-            state.userInfo = action.payload;
-            localStorage.setItem("userInfo",JSON.stringify(action));
-            const expirationTime = new Date().getTime() + 30 * 24 * 60 * 60 * 1000;
-            localStorage.getItem('expirationTime',expirationTime)
-        },
-        logout:(state) => {
-            state.userInfo = null;
-            localStorage.clear();
-        }
-    }
-})
+  name: "auth",
+  initialState,
+  reducers: {
+    setCredientials: (state, action) => {
+      state.userInfo = action.payload;
+      localStorage.setItem("userInfo", JSON.stringify(action.payload)); // Fixed: action.payload
+      const expirationTime = new Date().getTime() + 30 * 24 * 60 * 60 * 1000;
+      localStorage.setItem("expirationTime", expirationTime); // Fixed: setItem instead of getItem
+    },
+    logout: (state) => {
+      state.userInfo = null;
+      localStorage.clear();
+    },
+  },
+});
 export const {setCredientials,logout} = authSlice.actions;
 export default authSlice.reducer;
