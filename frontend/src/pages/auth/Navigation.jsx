@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   AiOutlineHome,
@@ -11,17 +10,15 @@ import { FaHeart } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import "./Navigation.css";
 import { useSelector, useDispatch } from "react-redux";
-import { useLoginMutation} from "../../redux/api/usersApiSlice";
+import { useLoginMutation } from "../../redux/api/usersApiSlice";
 import { useLogoutMutation } from "../../redux/api/usersApiSlice";
 import { logout } from "../../redux/features/auth/authSlice";
-
 
 const Navigation = () => {
   const { userInfo } = useSelector((state) => state.auth);
 
   const [dropDownOpen, setDropDownOpen] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
-  
 
   const toggleDropdown = () => {
     setDropDownOpen((prev) => !prev);
@@ -60,7 +57,11 @@ const Navigation = () => {
       style={{ zIndex: 999 }}
       className={`${
         showSidebar ? "hidden" : "flex"
-      } xl:flex lg:flex md:hidden sm:hidden flex-col justify-between p-4 text-white bg-black w-[4%] hover:w-[15%] h-[100vh] fixed transition-all duration-300`}
+      } xl:flex lg:flex md:hidden sm:hidden flex-col justify-between
+p-4 text-white bg-black
+w-[76px] hover:w-[240px]
+h-screen fixed top-0 left-0
+transition-all duration-300`}
       id="navigation-container"
     >
       {/* Navigation Links */}
@@ -85,7 +86,10 @@ const Navigation = () => {
           to="/cart"
           className="flex items-center transition-transform transform hover:translate-x-2"
         >
-          <AiOutlineShoppingCart size={26} className="mr-2 mt-[3rem] shrink-0" />
+          <AiOutlineShoppingCart
+            size={26}
+            className="mr-2 mt-[3rem] shrink-0"
+          />
           <span className="hidden nav-item-name mt-[3rem]">CART</span>
         </Link>
 
@@ -94,9 +98,7 @@ const Navigation = () => {
           className="flex items-center transition-transform transform hover:translate-x-2"
         >
           <FaHeart size={26} className="mr-2 mt-[3rem] shrink-0" />
-          <span className="hidden nav-item-name mt-[3rem]">
-            FAVORITE
-          </span>
+          <span className="hidden nav-item-name mt-[3rem]">FAVORITE</span>
         </Link>
       </div>
 
@@ -131,9 +133,7 @@ const Navigation = () => {
 
           {/* Dropdown Menu */}
           {dropDownOpen && (
-            <div
-             className="dropdown-menu"
-            >
+            <div className="dropdown-menu">
               <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
                 <p className="text-sm font-semibold text-gray-900">
                   {userInfo.username}
@@ -234,9 +234,7 @@ const Navigation = () => {
               className="flex items-center transition-transform transform hover:translate-x-2"
             >
               <AiOutlineLogin size={26} className="mr-2 mt-[3rem] shrink-0" />
-              <span className="hidden nav-item-name mt-[3rem]">
-                LOGIN
-              </span>
+              <span className="hidden nav-item-name mt-[3rem]">LOGIN</span>
             </Link>
           </li>
 
@@ -246,9 +244,7 @@ const Navigation = () => {
               className="flex items-center transition-transform transform hover:translate-x-2"
             >
               <AiOutlineUserAdd size={26} className="mr-2 mt-[3rem] shrink-0" />
-              <span className="hidden nav-item-name mt-[3rem]">
-                REGISTER
-              </span>
+              <span className="hidden nav-item-name mt-[3rem]">REGISTER</span>
             </Link>
           </li>
         </ul>
