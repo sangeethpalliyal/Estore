@@ -95,6 +95,9 @@ const Login = () => {
             </p>
           </div>
         </div>
+        <img src="https://img.magnific.com/free-photo/paper-bags-different-colors-blue-background-top-view_169016-43751.jpg?semt=ais_hybrid&w=740&q=80" alt="" 
+        className="h-[65rem] w-[59%] xl:block md:hidden rounded-lg bg-cover bg-center h-screen"
+        />
       </section>
     </div>
   );
