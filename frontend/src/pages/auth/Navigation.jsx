@@ -186,7 +186,7 @@ transition-all duration-300`}
                   </Link>
 
                   <Link
-                    to="/admin/profile"
+                    to="/profile"
                     onClick={closeDropdown}
                     className="block px-4 py-3 text-sm hover:bg-gray-100 transition-colors"
                   >
